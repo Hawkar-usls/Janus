@@ -1,0 +1,120 @@
+{
+  "schema": "janus.rowan.r1.1.research_receipt.v1",
+  "status": "LOCAL_GIT_PASS__REMOTE_STALE_OUTCOME_UNCLASSIFIED__PROVIDER_HOLD",
+  "local": {
+    "passed": 20,
+    "total": 20,
+    "source_commit": "0f14b56a2677e183a3d09f74176b075639371a8f",
+    "source_blob": "bb18d3bf3313063952121b3f06d2b4ef8432c537",
+    "source_sha256": "756a7d8611aaad5c1bbe58c001512fc39874817d1ea5dfe99015d20568ec23dc",
+    "checks": [
+      {
+        "name": "initial round trip",
+        "pass": true
+      },
+      {
+        "name": "both individually admissible",
+        "pass": true
+      },
+      {
+        "name": "distinct sibling commits",
+        "pass": true
+      },
+      {
+        "name": "exactly one CAS winner",
+        "pass": true
+      },
+      {
+        "name": "no double reservation",
+        "pass": true
+      },
+      {
+        "name": "stale retry rejected",
+        "pass": true
+      },
+      {
+        "name": "stale retry unchanged",
+        "pass": true
+      },
+      {
+        "name": "fresh losing request denied",
+        "pass": true
+      },
+      {
+        "name": "duplicate request denied",
+        "pass": true
+      },
+      {
+        "name": "abrupt process exit before publish",
+        "pass": true
+      },
+      {
+        "name": "unpublished object not visible",
+        "pass": true
+      },
+      {
+        "name": "post-publish process exit",
+        "pass": true
+      },
+      {
+        "name": "durable result recovered",
+        "pass": true
+      },
+      {
+        "name": "retry after lost acknowledgement denied",
+        "pass": true
+      },
+      {
+        "name": "uncertain frozen state denied",
+        "pass": true
+      },
+      {
+        "name": "invalid balance denied",
+        "pass": true
+      },
+      {
+        "name": "negative reserve denied",
+        "pass": true
+      },
+      {
+        "name": "live authority denied",
+        "pass": true
+      },
+      {
+        "name": "invalid amount denied",
+        "pass": true
+      },
+      {
+        "name": "floor preserved",
+        "pass": true
+      }
+    ]
+  },
+  "remote": {
+    "witness_branch": "research/rowan-r11-cas-witness-20261130",
+    "initial": "0db50d32ca8af21e4a1b802ebc25aa87b4e0d049",
+    "aura_candidate": "11c3503d8014d26cb2cf72ef861f1a1c389dcbe4",
+    "rowan_candidate": "975991cd4d33986eb8dbeb48665dd3099408bf0f",
+    "first_update_success": true,
+    "second_update_outcome": "UNKNOWN_GRAPHQL_ERROR",
+    "reread_blob": "3e721650e23271a7d56cbfb38036a6ccb90448bc",
+    "reread_version": 1,
+    "reread_reservations": {
+      "AURA": 1100
+    },
+    "confirmed_conflict_code": false,
+    "concurrent_remote_calls": false
+  },
+  "units": "synthetic hundredths of a credit",
+  "provider_calls": 0,
+  "live_submission_authority": false,
+  "production": false,
+  "limitations": [
+    "local concurrent Git processes, not separate Actions runners",
+    "remote proposals from common parent were submitted sequentially; generic error is not proof of explicit remote CAS rejection",
+    "process exit is not power loss",
+    "no release/reset or external reservation reconciliation",
+    "no live AURA/Credit Gate/Memory Cortex integration",
+    "provider-side no-paid-spend guarantee unverified"
+  ]
+}
