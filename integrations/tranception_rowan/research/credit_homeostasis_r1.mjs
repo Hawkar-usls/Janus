@@ -10,10 +10,17 @@ function guard(s, j, now) {
 }
 
 function reserve(state, expected, id, snapshot, job, now) {
+  const amount=x=>Number.isSafeInteger(x)&&x>=0;
+  if (!state || !amount(state.version) || !amount(expected) || !state.intents || typeof state.intents!=="object" || Object.getPrototypeOf(state.intents)!==null || typeof state.frozen!=="boolean" || typeof id!=="string" || !/^[A-Za-z0-9_-]{1,64}$/.test(id)) return "HOLD_STATE";
   if (state.version !== expected) return "HOLD_CAS";
   if (Object.hasOwn(state.intents,id)) return "HOLD_DUPLICATE";
   if (state.frozen) return "HOLD_UNCERTAIN";
-  const reserved=Object.values(state.intents).reduce((a,b)=>a+b,0);
+  const initial=guard(snapshot,job,now);
+  if(initial!=="SIMULATED_ALLOW")return initial;
+  const values=Object.values(state.intents);
+  if(values.some(v=>!amount(v)||v===0))return "HOLD_STATE";
+  const reserved=values.reduce((a,b)=>a+b,0);
+  if(!amount(reserved)||!amount(snapshot.externalReserved+reserved)||!amount(state.version+1))return "HOLD_STATE";
   const decision=guard({...snapshot,externalReserved:snapshot.externalReserved+reserved},job,now);
   if(decision!=="SIMULATED_ALLOW") return decision;
   state.intents[id]=job.bound; state.version++; return decision;
@@ -27,8 +34,9 @@ function recover(meta) {
 
 function estimate(records, seconds) {
   if (!Array.isArray(records)||records.length<2||!Number.isFinite(seconds)||seconds<0) return null;
-  if(records.some(r=>!Number.isFinite(r.seconds)||r.seconds<=0||!Number.isFinite(r.credits)||r.credits<0||r.hardware!=="A100_80GB")) return null;
-  return Math.ceil(Math.max(...records.map(r=>r.credits/r.seconds))*seconds*100-1e-9);
+  if(records.some(r=>!r||!Number.isFinite(r.seconds)||r.seconds<=0||!Number.isFinite(r.credits)||r.credits<0||r.hardware!=="A100_80GB")) return null;
+  const v=Math.ceil(Math.max(...records.map(r=>r.credits/r.seconds))*seconds*100-1e-9);
+  return Number.isSafeInteger(v)&&v>=0?v:null;
 }
 
 function exam() {
@@ -63,6 +71,11 @@ function exam() {
   check("cost","unknown hardware",estimate([...records,{seconds:100,credits:5,hardware:"UNKNOWN"}],200),null);
   check("cost","invalid duration",estimate(records,NaN),null);
   check("cost","bound below cap",guard(s,{...j,bound:999},now),"HOLD_COST");
+  const c=fresh();
+  check("regression","null external reservation",reserve(c,0,"X",{...s,externalReserved:null},j,now),"HOLD_BALANCE");
+  check("regression","absent snapshot",reserve(c,0,"X",null,j,now),"HOLD_API");
+  check("regression","invalid ledger amount",reserve({...c,intents:Object.assign(Object.create(null),{A:-1})},0,"X",s,j,now),"HOLD_STATE");
+  check("regression","rejections do not mutate",JSON.stringify(c),JSON.stringify(fresh()));
   return {schema:"janus.rowan.credit_homeostasis.r1.synthetic.v1",status:cases.every(c=>c.pass)?"ENGINEERING_SYNTHETIC_PASS__PROVIDER_HOLD":"FAIL",passed:cases.filter(c=>c.pass).length,total:cases.length,provider_calls:0,production_authority:false,live_submission_authority:false,units:"integer hundredths of a credit; time seconds",limitations:["CAS is sequential interleaving simulation, not distributed atomicity","provider assurances are hypothetical fixtures, not authenticated","cost estimates are not upper bounds","no real provider retrieval or model execution"],cases};
 }
 const result = exam();
