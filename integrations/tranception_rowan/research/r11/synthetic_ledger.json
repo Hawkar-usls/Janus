@@ -1,0 +1,12 @@
+{
+  "schema": "janus.rowan.r1.1.synthetic_ledger.v1",
+  "fixture": true,
+  "epoch": "SYNTHETIC-W1",
+  "version": 0,
+  "weekly_units": 5000,
+  "floor_units": 3000,
+  "reservations": {},
+  "frozen": false,
+  "live_submission_authority": false,
+  "production": false
+}
