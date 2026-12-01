@@ -1,0 +1,21 @@
+name: ROWAN R2 offline financial immunity
+on:
+  pull_request:
+    paths:
+      - 'integrations/tranception_rowan/research/r2/**'
+      - '.github/workflows/rowan-r2-free-credit-offline.yml'
+permissions:
+  contents: read
+jobs:
+  offline:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+      - name: Offline synthetic tests only
+        run: |
+          python3 integrations/tranception_rowan/research/r11/financial_immunity.py
+          python3 integrations/tranception_rowan/research/r2/free_credit_homeostasis.py -v
+          python3 integrations/tranception_rowan/research/r2/shadow_reservation.py -v
