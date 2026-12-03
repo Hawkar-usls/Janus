@@ -69,7 +69,8 @@ def health() -> dict[str, Any]:
         "organism": "JANUS_FEDERATED_ORGANISM",
         "organism_topology": "1.1.0",
         "execution_constitution": "1.2.0",
-        "repository_ecology": "1.3.0",
+        "repository_ecology": "1.4.0",
+        "repository_ecology_base": "1.3.0",
         "execution_model": "5D_EVENT_SOURCED_SPIRAL_WITH_TRANCEPTION",
         "spiral_law": "RETURN_TO_QUESTION_AT_HIGHER_STATE__NEVER_RETURN_TO_IDENTICAL_STATE",
         "private_binding_envs_present": {

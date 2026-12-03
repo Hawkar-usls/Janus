@@ -58,6 +58,14 @@ class GitHubAPI:
         except urllib.error.URLError as exc:
             raise GitHubAPIError(f"GitHub API connection failed: {exc.reason}") from exc
 
+    def get_main_head(self, repo: str) -> str:
+        """Read the main branch commit for an already authorized repository."""
+        item = self._request("GET", f"repos/{repo}/git/ref/heads/main")
+        obj = item.get("object", {}) if isinstance(item, dict) else {}
+        if obj.get("type") != "commit" or not isinstance(obj.get("sha"), str):
+            raise GitHubAPIError("main branch commit unavailable")
+        return obj["sha"]
+
     def get_file(self, repo: str, path: str, ref: str = "main") -> dict[str, Any]:
         path = sanitize_repo_path(path)
         quoted = urllib.parse.quote(path, safe="/")

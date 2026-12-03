@@ -237,14 +237,19 @@ def install_organism_tools(mcp: Any, api: Any, clip: Callable[[str], tuple[str, 
     @mcp.tool(name="janus.organism_map")
     def organism_map() -> dict[str, Any]:
         """Return JANUS topology, repository ecology and spiral/Tranception execution constitution with provenance."""
-        topology = api.get_file(root_repo, "organism/JANUS_ORGANISM_v1.json", "main")
-        execution = api.get_file(root_repo, "organism/JANUS_SPIRAL_TRANCEPTION_v1.2.json", "main")
-        ecology = api.get_file(root_repo, "organism/JANUS_REPOSITORY_ECOLOGY_v1.3.json", "main")
+        catalog_commit = api.get_main_head(root_repo)
+        topology = api.get_file(root_repo, "organism/JANUS_ORGANISM_v1.json", catalog_commit)
+        execution = api.get_file(root_repo, "organism/JANUS_SPIRAL_TRANCEPTION_v1.2.json", catalog_commit)
+        ecology = api.get_file(root_repo, "organism/JANUS_REPOSITORY_ECOLOGY_v1.3.json", catalog_commit)
         topology_content, topology_truncated = _parse_clipped_json(topology, clip)
         execution_content, execution_truncated = _parse_clipped_json(execution, clip)
         ecology_content, ecology_truncated = _parse_clipped_json(ecology, clip)
+        # Preserve the historical base and expose the existing superseding delta.
+        ecology_current = api.get_file(root_repo, "organism/JANUS_REPOSITORY_ECOLOGY_v1.4.json", catalog_commit)
+        ecology_current_content, ecology_current_truncated = _parse_clipped_json(ecology_current, clip)
         return {
             "organism": "JANUS_FEDERATED_ORGANISM",
+            "catalog_commit": catalog_commit,
             "topology": {
                 "repo": topology["repo"],
                 "path": topology["path"],
@@ -269,8 +274,22 @@ def install_organism_tools(mcp: Any, api: Any, clip: Callable[[str], tuple[str, 
                 "truncated": ecology_truncated,
                 "content": ecology_content,
             },
+            "ecology_current": {
+                "repo": ecology_current["repo"],
+                "path": ecology_current["path"],
+                "ref": ecology_current["ref"],
+                "sha": ecology_current["sha"],
+                "truncated": ecology_current_truncated,
+                "content": ecology_current_content,
+            },
             "boundary": "ORGANISM_MEMBERSHIP != AUTHORITY_INHERITANCE; SUBTISSUE_PARENT != AUTHORITY_INHERITANCE; SPIRAL_ASCENT != CLAIM_PROMOTION",
         }
+
+    @mcp.tool(name="janus.capability_evidence")
+    def capability_evidence(capability: str) -> dict[str, Any]:
+        """Look up one historical public capability by exact key; never authorize execution."""
+        from .capability_evidence import lookup
+        return lookup(api, root_repo, ORGAN_REPOS, capability)
 
     @mcp.tool(name="janus.spiral_pass")
     def spiral_pass(

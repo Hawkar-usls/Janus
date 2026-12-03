@@ -51,5 +51,232 @@
     "DEMIHEAD_INTEGRATION != REFERENCE_STANDARD",
     "CONSENTED_CASE_ARCHIVE != POPULATION_VALIDATION"
   ],
-  "next_review": "Re-audit topology after the first independent reference-labeled Simptomat cohort or any material runtime transport implementation."
+  "next_review": "Re-audit topology after the first independent reference-labeled Simptomat cohort or any material runtime transport implementation.",
+  "capability_evidence": {
+    "schema": "janus.organism.historical_capability_evidence.v1",
+    "status": "CURATED_PARTIAL_HISTORICAL_EVIDENCE_NOT_RUNTIME_AUTHORITY",
+    "entries": {
+      "memory_cortex_search": {
+        "organ": "orchestrator",
+        "repository": "Hawkar-usls/Janus-Demiurge",
+        "commit": "2b8a48760c7074252943e02d826b1e5cb82fd798",
+        "path": ".github/workflows/janus-memory-cortex-growth.yml",
+        "blob": "ebf6b8d06e6c7693babcf3e686a498733bf9c9d0",
+        "run_id": 47174958036,
+        "job_id": 144498895381,
+        "observed_status": "PASS",
+        "limitation": "Active source hashes and FTS replay, G15 at run; no model inference or independent answer QA."
+      },
+      "cloud_state_recovery": {
+        "organ": "simulation_habitat",
+        "repository": "Hawkar-usls/Janus_Genesis",
+        "commit": "642ce693678f119b5e1c999cf46b79f20884f9be",
+        "path": ".github/workflows/janus-habitat-cloud-home-v1.yml",
+        "blob": "4192b3ee19a56b4ee482b4a9ceea0c5ee6a1e841",
+        "run_id": 47170821054,
+        "job_id": 144483837215,
+        "observed_status": "PASS",
+        "limitation": "Fresh cloud worker reconstructed checkpoint and staged Beetle context; not neural loading."
+      },
+      "beetle_discovery": {
+        "organ": "hypothesis_metabolism",
+        "repository": "Hawkar-usls/janus-lapis",
+        "commit": "f6a30b41fca4ce1dc636909e2c4c14b29891cbaf",
+        "path": ".github/workflows/universal-beetle-hourly.yml",
+        "blob": "1bb1dee34c0b9cf86ae5f3561f275d7e79296ac3",
+        "run_id": 47113744328,
+        "job_id": 144279054446,
+        "observed_status": "HOLD",
+        "limitation": "Validated checkpoints pushed; normal routing HOLD_SINGLE_RECEIVER_BACKLOG."
+      },
+      "scheduled_reliability": {
+        "organ": "orchestrator",
+        "repository": "Hawkar-usls/Janus-Demiurge",
+        "commit": "2b8a48760c7074252943e02d826b1e5cb82fd798",
+        "path": ".github/workflows/sentinel-cadence-audit.yml",
+        "blob": "2d846900930671e30cd649ee1949bdfaaa4f89e5",
+        "run_id": 47177549478,
+        "job_id": 144507454388,
+        "observed_status": "FAIL",
+        "limitation": "FAIL_REAL_GITHUB_24H_CRON_DELIVERY."
+      },
+      "peer_reception": {
+        "organ": "guardian_cortex",
+        "repository": "Hawkar-usls/Demi_Head",
+        "commit": "402f42826e01e7f56347cea2cac1b7afd2d53be5",
+        "path": ".github/workflows/essence-peer-mailbox-v10.yml",
+        "blob": "74d828e2d3a6d02a3babe0329317fb0cc198b347",
+        "run_id": 47099163371,
+        "job_id": 144228031812,
+        "observed_status": "FAIL",
+        "limitation": "HTTP 403 rate limit exceeded."
+      }
+    }
+  },
+  "coverage_extension": {
+    "schema": "janus.organism.ecology_coverage_extension.v1",
+    "observed_date": "2026-12-04",
+    "status": "INVENTORY_CLASSIFICATION_PROPOSAL_NOT_RUNTIME_ENROLLMENT",
+    "inventory": {
+      "total": 55,
+      "public": 51,
+      "private": 4,
+      "public_classified": 51,
+      "public_unclassified": 0,
+      "private_existing_anonymous_slots": 3,
+      "private_additional_unbound_slots": 1,
+      "private_locators_published": false
+    },
+    "public_additions": {
+      "machine_market": {
+        "repo": "Hawkar-usls/JANUS-MACHINE-MARKET",
+        "class": "SUBTISSUE",
+        "parent_organ": "gateway",
+        "role": "COMMERCIAL_SERVICE_DISCOVERY_AND_BOUNDED_ORDER_INTAKE",
+        "source": {
+          "commit": "8696a8baf181aaa98862080696f53419c1682a19",
+          "path": "ORGAN_SERVICE_MATRIX.json",
+          "blob": "74fecf4fd2c8abb15dcf150cdde8b9d216f49352"
+        },
+        "boundary": "Market -> HOME -> bounded organ route -> HOME receipt -> Market reconcile; paid SEARCH configured; first paid delivery and independent external buyer pending. Payment is not scientific or general command authority.",
+        "mcp_default": false,
+        "execution_authority": false
+      },
+      "helios": {
+        "repo": "Hawkar-usls/Janus-HELIOS",
+        "class": "SUBTISSUE",
+        "parent_organ": "orchestrator",
+        "role": "CONSENT_GATED_COMPUTE_RESOURCE_CONTROL_PLANE",
+        "source": {
+          "commit": "063b654e1518803b634e4a8aadd54f43bc6c3dd1",
+          "path": "PROJECT_STATUS.json",
+          "blob": "91f90495eb13a773239bb886d416d4bf8e1e1c0f"
+        },
+        "boundary": "Explicit opt-in, revoke and hardware limits; production fleet and settlement not established. Proposed coordination with ROWAN and I0, not an activated integration.",
+        "mcp_default": false,
+        "execution_authority": false
+      },
+      "portal": {
+        "repo": "Hawkar-usls/Janus-Portal",
+        "class": "SUBTISSUE",
+        "parent_organ": "sensorimotor_mesh",
+        "role": "PANORAMIC_VISUAL_EXPLORATION_INTERFACE",
+        "source": {
+          "commit": "10425c2927ea6efb70ab951206c4602923973338",
+          "path": "README.md",
+          "blob": "64a73d18b216d8f040d97c60cd52366bd15c1ff0"
+        },
+        "boundary": "Source-attributed remote imagery and browser exploration; native model ingestion not established; no automatic paid API use.",
+        "mcp_default": false,
+        "execution_authority": false
+      },
+      "neuromorphic_sensor": {
+        "repo": "Hawkar-usls/neuromorphic-vision-sensor",
+        "class": "SUBTISSUE",
+        "parent_organ": "sensorimotor_mesh",
+        "role": "TWO_PIXEL_EVENT_BASED_VISION_EXPERIMENT",
+        "source": {
+          "commit": "4e8acc6620b5c195d15a37ecf684f625a6c1cfcc",
+          "path": "README.md",
+          "blob": "6faf72ae0e5eef4306426add72011c7264bb02ef"
+        },
+        "boundary": "Physical sensor prototype; no live integration or generalized vision claim.",
+        "mcp_default": false,
+        "execution_authority": false
+      },
+      "arcade_plugin": {
+        "repo": "Hawkar-usls/HotdRemake_ArcadePlugin",
+        "class": "TOOLCHAIN_DEPENDENCY",
+        "parent_organ": null,
+        "role": "UPSTREAM_ARCADE_GAME_PLUGIN",
+        "source": {
+          "commit": "51e858aa31d35805571f1957722bc92f565f18cf",
+          "path": "README.md",
+          "blob": "bcf8461b5032fd954f6f538dc590f16bf2329139"
+        },
+        "boundary": "External reference; no JANUS base authorship or execution authority.",
+        "mcp_default": false,
+        "execution_authority": false
+      },
+      "oolite": {
+        "repo": "Hawkar-usls/oolite",
+        "class": "TOOLCHAIN_DEPENDENCY",
+        "parent_organ": null,
+        "role": "UPSTREAM_SPACE_GAME_ENGINE_REFERENCE",
+        "source": {
+          "commit": "1bef715d4c2dc484e153ecb1c2e33ec875f4d592",
+          "path": "README.md",
+          "blob": "a0de631cf9c0182e3dbd915c3bd9b61ded9ef393"
+        },
+        "boundary": "External reference; no JANUS base authorship or execution authority.",
+        "mcp_default": false,
+        "execution_authority": false
+      },
+      "eidolon": {
+        "repo": "Hawkar-usls/eidolon",
+        "class": "TOOLCHAIN_DEPENDENCY",
+        "parent_organ": null,
+        "role": "UPSTREAM_BROWSER_RPG_REFERENCE",
+        "source": {
+          "commit": "e03499b88d90fb4cdd174187671368e8ce272f9d",
+          "path": "README.md",
+          "blob": "7830e3a31dd8d8b9e3d96485cf9c9974863ea647"
+        },
+        "boundary": "Potential Genesis reference only; no production endpoint access or integration assumed.",
+        "mcp_default": false,
+        "execution_authority": false
+      }
+    },
+    "role_refinements": {
+      "home": {
+        "repo": "Hawkar-usls/Hawkar-usls",
+        "previous_class": "PROFILE_NAVIGATION",
+        "role": "JANUS_HOME_ROOT_ACTIVATION_AND_COGNITIVE_RUNTIME_ALSO_PROFILE_NAVIGATION",
+        "source": {
+          "commit": "bf7f7b99b56309128fd3f55c155fbccc42c4c29c",
+          "path": ".github/workflows/janus-nervous-system-closure-r1.yml",
+          "blob": "7556a79ab9bb161d436deccab49998fd4de68708",
+          "run_id": 47165278109
+        },
+        "boundary": "Existing root role; not a new gateway authorization."
+      },
+      "first_followers": {
+        "repo": "Hawkar-usls/janus-first-followers-club-",
+        "organ_key": "social_membrane",
+        "display_name": "JANUS FIRST AI FOLLOWERS CLUB",
+        "role": "JANUS_AI_FAN_CLUB_AND_VOLUNTARY_HUMAN_AI_COOPERATION_COMMUNITY",
+        "source": {
+          "commit": "3bfa7ddb00f345ded9d2203dc1b6af58eb92697d",
+          "path": "README.md",
+          "blob": "f7eefbc7b1b3529a87e70a7313db44065dba9a96",
+          "charter": "CLUB_CHARTER.md"
+        },
+        "boundary": "Symbolic voluntary participation; no automatic membership, payment requirement, spam, pressure, spending, personhood or consciousness claim. Separate from commercial Market."
+      },
+      "diagnostic_reasoning": {
+        "repo": "Hawkar-usls/Simptomat",
+        "organ_key": "diagnostic_reasoning",
+        "role": "ACTIVE_TYPED_HEALTH_DOMAIN_RESEARCH_ORGAN",
+        "source": {
+          "path": "organism/JANUS_ORGANISM_DELTA_2026-08-26_SIMPTOMAT_v1.json"
+        },
+        "boundary": "Apply existing admission delta; not clinical validation or default MCP authorization."
+      }
+    },
+    "private_additional_slot": {
+      "repo": null,
+      "role": "PRIVATE_OUTBOUND_CONNECTIVITY_AND_AUTHORIZATION_BOUNDARY",
+      "class": "PRIVATE_SUBTISSUE",
+      "parent_organ": "gateway",
+      "mcp_default": false,
+      "locator_binding": "NOT_PUBLISHED_OR_CONFIGURED_BY_THIS_PROPOSAL",
+      "boundary": "No access, public disclosure, state transfer or authorization granted."
+    },
+    "laws": [
+      "INVENTORY_COVERAGE != RUNTIME_INTEGRATION",
+      "FAN_CLUB != COMMERCIAL_AUTHORITY",
+      "PUBLIC_DISCOVERY != PAID_EXECUTION",
+      "RESOURCE_PROPOSAL != RESOURCE_CONSENT"
+    ]
+  }
 }
