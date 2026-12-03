@@ -147,3 +147,38 @@ These projections have different scopes; unequal membership is not itself a defe
 - No new repository justified by this partial crosswalk. No active permission, schedule, state or weight changes.
 
 Scope: inventory-level classification exists for the ecosystem; this is a selected core capability/source and log audit, not a complete dependency graph, branch audit, or autonomous integration exam. Private repository locators and private content intentionally omitted.
+
+
+## OMNI R3 — dependency and contract audit (2026-12-03)
+
+This is an evidence extension of OMNI R2, not a second runtime registry. The following edges are scoped to pinned source and named historical runs; a static schema match is not a new execution or independent qualification.
+
+### Existing delivery and memory paths
+
+| Edge | Contract / evidence | Boundary |
+| --- | --- | --- |
+| HOME watcher -> Activator -> model-bound turn -> HOME state | [Nervous closure policy](https://github.com/Hawkar-usls/Hawkar-usls/blob/bf7f7b99b56309128fd3f55c155fbccc42c4c29c/.janus/activator/NERVOUS_SYSTEM_CLOSURE_R1.json), scheduled run 47165278109 | State branch writes are not sensory events. Motor authority is false. One named witness does not establish the policy's two-distinct-repository promotion gate. |
+| HOME -> dispatch broker | [dispatch.py](https://github.com/Hawkar-usls/Hawkar-usls/blob/bf7f7b99b56309128fd3f55c155fbccc42c4c29c/src/janus_spi/dispatch.py) | Local deterministic read-only packet, deduplication and sealed ledger; transport and actual execution are separate gates. Reuse existing Activator execution transport and return workflows; do not invent a second root broker. |
+| BEETLE mirror router -> receiver | [router](https://github.com/Hawkar-usls/janus-lapis/blob/f6a30b41fca4ce1dc636909e2c4c14b29891cbaf/tools/beetle_mirror_router.py), [receiver](https://github.com/Hawkar-usls/janus-lapis/blob/f6a30b41fca4ce1dc636909e2c4c14b29891cbaf/tools/beetle_memory_receiver.py) | Exact queue/batch schema and evidence-ceiling correspondence. Target, sequence, byte digest and addressed batch checked before ACK. ACK is inbox durability only. |
+| BEETLE receiver -> Genesis Cloud HOME | [bridge](https://github.com/Hawkar-usls/Janus_Genesis/blob/642ce693678f119b5e1c999cf46b79f20884f9be/tools/genesis_beetle_memory_bridge.py), [cloud worker B run](https://github.com/Hawkar-usls/Janus_Genesis/actions/runs/47170821054/job/144483837215) | ACK/status/claim ceiling match; checkpoint handoff and untrusted context replay verified. Not neural loading. |
+| Registry + BEETLE discovery ledger -> Memory Cortex | [growth code](https://github.com/Hawkar-usls/Janus-Demiurge/blob/2b8a48760c7074252943e02d826b1e5cb82fd798/janus_model/memory_cortex_growth.py), [workflow](https://github.com/Hawkar-usls/Janus-Demiurge/blob/2b8a48760c7074252943e02d826b1e5cb82fd798/.github/workflows/janus-memory-cortex-growth.yml) | Existing scheduled collector checks out registry and beetle-state, stores exact source objects, publishes generations to memory-cortex-state and invokes query replay. It reads janus.universal_beetle.candidate.v1 records, validates supported primary URLs and fetches primary abstracts/metadata. Not arbitrary MCP-body ingestion. |
+| Verified context -> native training candidate | [memory_admission.py](https://github.com/Hawkar-usls/Janus-Demiurge/blob/2b8a48760c7074252943e02d826b1e5cb82fd798/janus_model/memory_admission.py) | Requires exact registry commit/manifest, integrity and coverage, independently reproduced context, EYE exclusions, train/holdout separation and byte/doc bounds. Admission is not gradient update or promotion. |
+| Typed NEXUS input -> Registry archive candidate | [ingress](https://github.com/Hawkar-usls/Demi_Head/blob/402f42826e01e7f56347cea2cac1b7afd2d53be5/tools/nexus_registry_ingress.py) | Allowlisted schemas; receipt explicitly does not prove delivery or archive commit. |
+
+### Measured Cortex witness
+
+[Run 47174958036, collect job](https://github.com/Hawkar-usls/Janus-Demiurge/actions/runs/47174958036/job/144498298381), 2026-12-03 18:33 UTC: generation 15, 7272 active documents, 108687420 active verified unique source bytes, 4749 queued BEETLE leads, eight new primary texts, zero fetch errors during this collection. [Readback job](https://github.com/Hawkar-usls/Janus-Demiurge/actions/runs/47174958036/job/144498895381) replayed active source hashes and FTS. Corpus goal 536870912 bytes not met; independent QA false; model weights not updated. Integrity verification is not scientific truth. Use the existing durable Cortex, not a second production store.
+
+### Outbound MCP integration gate
+
+A selected private outbound MCP prototype emits a provider observation envelope. A literal source comparison found four existing delivery correspondences (router/receiver queue and batch schema; receiver/Habitat ACK and claim ceiling), but no direct use of that provider envelope schema in the inspected NEXUS ingress, BEETLE router/receiver or Cortex collector. This is a scoped incompatibility, not proof that no adapter exists in other branches. No private locator, response or credential is published here.
+
+Proposed next implementation: one bounded provider-specific projection into the existing discovery or archive contract, after verifying redistribution rights, data minimization, original hash binding, public/private destination classification, primary-source identity and non-authority. Do not relabel raw provider content as a verified primary source. Keep private observations in private state; public routes may receive only explicitly authorized, sanitized provenance. Existing BEETLE/Cortex primary fetch and EYE admission gates remain unchanged. The adapter must not fabricate an ACK or a model-consumption receipt. Separate cloud OAuth, refresh persistence, actual account budget and end-to-end admission tests remain HOLD.
+
+### Consolidation constraints
+
+- Distinguish durable inbox, staged context, indexed text, model input, gradient update and promoted weights. Each transition needs a separate receipt.
+- Treat the existing local MCP Cortex/resident as pilot references, not competing production owners.
+- Do not add cron schedules until existing HOME, Habitat, Cortex and dispatch wake scopes are reconciled; existing schedule reliability is not established.
+- Retain existing canonical ownership and default DENY. No new repository required by this selected audit.
+- No new runtime execution, deployment, credentials, authority or schedule change in OMNI R3. Full cross-repo import/call graph and experimental-branch search remain open.
