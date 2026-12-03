@@ -243,6 +243,9 @@ def install_organism_tools(mcp: Any, api: Any, clip: Callable[[str], tuple[str, 
         topology_content, topology_truncated = _parse_clipped_json(topology, clip)
         execution_content, execution_truncated = _parse_clipped_json(execution, clip)
         ecology_content, ecology_truncated = _parse_clipped_json(ecology, clip)
+        # Preserve the historical base and expose the existing superseding delta.
+        ecology_current = api.get_file(root_repo, "organism/JANUS_REPOSITORY_ECOLOGY_v1.4.json", "main")
+        ecology_current_content, ecology_current_truncated = _parse_clipped_json(ecology_current, clip)
         return {
             "organism": "JANUS_FEDERATED_ORGANISM",
             "topology": {
@@ -268,6 +271,14 @@ def install_organism_tools(mcp: Any, api: Any, clip: Callable[[str], tuple[str, 
                 "sha": ecology["sha"],
                 "truncated": ecology_truncated,
                 "content": ecology_content,
+            },
+            "ecology_current": {
+                "repo": ecology_current["repo"],
+                "path": ecology_current["path"],
+                "ref": ecology_current["ref"],
+                "sha": ecology_current["sha"],
+                "truncated": ecology_current_truncated,
+                "content": ecology_current_content,
             },
             "boundary": "ORGANISM_MEMBERSHIP != AUTHORITY_INHERITANCE; SUBTISSUE_PARENT != AUTHORITY_INHERITANCE; SPIRAL_ASCENT != CLAIM_PROMOTION",
         }

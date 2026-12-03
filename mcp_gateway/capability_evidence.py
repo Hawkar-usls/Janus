@@ -3,7 +3,7 @@ import hashlib
 import json
 import re
 
-ECOLOGY = "organism/JANUS_REPOSITORY_ECOLOGY_v1.3.json"
+ECOLOGY = "organism/JANUS_REPOSITORY_ECOLOGY_v1.4.json"
 SHA = re.compile(r"[0-9a-f]{40}")
 KEY = re.compile(r"[a-z][a-z0-9_]{0,63}")
 WORKFLOW = re.compile(r"\.github/workflows/[A-Za-z0-9_.-]+\.ya?ml")

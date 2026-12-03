@@ -33,17 +33,8 @@
       "mcp_default": false,
       "role": "RAW_MEASUREMENT_EVIDENCE_AND_INTERNAL_EXPERIMENT_STATE",
       "authority": "PRIVATE_RAW_EVIDENCE_SCOPE_ONLY",
-      "emits": [
-        "RAW_RUN_STATE",
-        "PRIVATE_EVIDENCE_ARCHIVE",
-        "CURATED_EXPORT_CANDIDATE"
-      ],
-      "consumes": [
-        "EXPERIMENT_CONTRACT",
-        "RAW_TELEMETRY",
-        "CONTROL",
-        "LOCAL_RUN_STATE"
-      ],
+      "emits": ["RAW_RUN_STATE", "PRIVATE_EVIDENCE_ARCHIVE", "CURATED_EXPORT_CANDIDATE"],
+      "consumes": ["EXPERIMENT_CONTRACT", "RAW_TELEMETRY", "CONTROL", "LOCAL_RUN_STATE"],
       "boundaries": [
         "RAW_PRIVATE_EVIDENCE != PUBLIC_REVIEWED_EVIDENCE",
         "ACCEPTED_SHARE_TELEMETRY != SHA256_BREAK",
@@ -58,18 +49,8 @@
       "mcp_default": false,
       "role": "PRIVATE_PERSISTENT_SIMULATION_WORLD",
       "authority": "SIMULATION_SCOPE_ONLY",
-      "emits": [
-        "WORLD_STATE",
-        "SIMULATION_TRACE",
-        "BEHAVIORAL_COUNTEREXAMPLE",
-        "PLAYER_HANDOFF"
-      ],
-      "consumes": [
-        "SCENARIO",
-        "AGENT_STATE",
-        "HABITAT_HANDOFF",
-        "HUMAN_INPUT"
-      ],
+      "emits": ["WORLD_STATE", "SIMULATION_TRACE", "BEHAVIORAL_COUNTEREXAMPLE", "PLAYER_HANDOFF"],
+      "consumes": ["SCENARIO", "AGENT_STATE", "HABITAT_HANDOFF", "HUMAN_INPUT"],
       "boundaries": [
         "SIMULATION != WORLD_EVIDENCE",
         "GAME_STATE != PHYSICAL_WORLD_STATE",
@@ -132,72 +113,19 @@
     }
   },
   "toolchain_dependencies": {
-    "ai_cardputer_assistant": {
-      "repo": "Hawkar-usls/AI-Cardputer-adv-A-Portable-AI-Assistant",
-      "class": "TOOLCHAIN_DEPENDENCY",
-      "base_authorship_claimed": false
-    },
-    "arduino_ai_chat_library": {
-      "repo": "Hawkar-usls/Arduino-AI-Chat-Library",
-      "class": "TOOLCHAIN_DEPENDENCY",
-      "base_authorship_claimed": false
-    },
-    "arduino_ide": {
-      "repo": "Hawkar-usls/arduino-ide",
-      "class": "TOOLCHAIN_DEPENDENCY",
-      "base_authorship_claimed": false
-    },
-    "cardputer_game_station": {
-      "repo": "Hawkar-usls/Cardputer-Game-Station-Emulators",
-      "class": "TOOLCHAIN_DEPENDENCY",
-      "base_authorship_claimed": false
-    },
-    "clawdbot": {
-      "repo": "Hawkar-usls/clawdbot",
-      "class": "TOOLCHAIN_DEPENDENCY",
-      "base_authorship_claimed": false
-    },
-    "emoji": {
-      "repo": "Hawkar-usls/emoji",
-      "class": "TOOLCHAIN_DEPENDENCY",
-      "base_authorship_claimed": false
-    },
-    "esp32_twai_can": {
-      "repo": "Hawkar-usls/ESP32-TWAI-CAN",
-      "class": "TOOLCHAIN_DEPENDENCY",
-      "base_authorship_claimed": false
-    },
-    "m5unit_env": {
-      "repo": "Hawkar-usls/M5Unit-ENV",
-      "class": "TOOLCHAIN_DEPENDENCY",
-      "base_authorship_claimed": false
-    },
-    "player": {
-      "repo": "Hawkar-usls/player",
-      "class": "TOOLCHAIN_DEPENDENCY",
-      "base_authorship_claimed": false
-    },
-    "radio_player_v3": {
-      "repo": "Hawkar-usls/RadioPlayerV3",
-      "class": "TOOLCHAIN_DEPENDENCY",
-      "base_authorship_claimed": false
-    },
-    "tranception_ml": {
-      "repo": "Hawkar-usls/tranception",
-      "class": "TOOLCHAIN_DEPENDENCY",
-      "base_authorship_claimed": false,
-      "boundary": "UPSTREAM_ML_REPOSITORY != JANUS_TRANCEPTION_OPERATOR"
-    },
-    "vcmi": {
-      "repo": "Hawkar-usls/vcmi",
-      "class": "TOOLCHAIN_DEPENDENCY",
-      "base_authorship_claimed": false
-    },
-    "xiaozhi_esp32": {
-      "repo": "Hawkar-usls/xiaozhi-esp32",
-      "class": "TOOLCHAIN_DEPENDENCY",
-      "base_authorship_claimed": false
-    }
+    "ai_cardputer_assistant": {"repo": "Hawkar-usls/AI-Cardputer-adv-A-Portable-AI-Assistant", "class": "TOOLCHAIN_DEPENDENCY", "base_authorship_claimed": false},
+    "arduino_ai_chat_library": {"repo": "Hawkar-usls/Arduino-AI-Chat-Library", "class": "TOOLCHAIN_DEPENDENCY", "base_authorship_claimed": false},
+    "arduino_ide": {"repo": "Hawkar-usls/arduino-ide", "class": "TOOLCHAIN_DEPENDENCY", "base_authorship_claimed": false},
+    "cardputer_game_station": {"repo": "Hawkar-usls/Cardputer-Game-Station-Emulators", "class": "TOOLCHAIN_DEPENDENCY", "base_authorship_claimed": false},
+    "clawdbot": {"repo": "Hawkar-usls/clawdbot", "class": "TOOLCHAIN_DEPENDENCY", "base_authorship_claimed": false},
+    "emoji": {"repo": "Hawkar-usls/emoji", "class": "TOOLCHAIN_DEPENDENCY", "base_authorship_claimed": false},
+    "esp32_twai_can": {"repo": "Hawkar-usls/ESP32-TWAI-CAN", "class": "TOOLCHAIN_DEPENDENCY", "base_authorship_claimed": false},
+    "m5unit_env": {"repo": "Hawkar-usls/M5Unit-ENV", "class": "TOOLCHAIN_DEPENDENCY", "base_authorship_claimed": false},
+    "player": {"repo": "Hawkar-usls/player", "class": "TOOLCHAIN_DEPENDENCY", "base_authorship_claimed": false},
+    "radio_player_v3": {"repo": "Hawkar-usls/RadioPlayerV3", "class": "TOOLCHAIN_DEPENDENCY", "base_authorship_claimed": false},
+    "tranception_ml": {"repo": "Hawkar-usls/tranception", "class": "TOOLCHAIN_DEPENDENCY", "base_authorship_claimed": false, "boundary": "UPSTREAM_ML_REPOSITORY != JANUS_TRANCEPTION_OPERATOR"},
+    "vcmi": {"repo": "Hawkar-usls/vcmi", "class": "TOOLCHAIN_DEPENDENCY", "base_authorship_claimed": false},
+    "xiaozhi_esp32": {"repo": "Hawkar-usls/xiaozhi-esp32", "class": "TOOLCHAIN_DEPENDENCY", "base_authorship_claimed": false}
   },
   "external_research_instruments": {
     "linear_a_decipherment_programme": {
@@ -227,66 +155,5 @@
     "PARENT_ORGAN -> SPIRAL_EXECUTION_CONSTITUTION"
   ],
   "admission_rule": "A repository can belong to JANUS ecology without becoming an organ. Promotion to ORGAN requires a distinct function, typed inputs/outputs, explicit authority boundary, and a reason not already represented by an existing organ.",
-  "next_review": "Re-audit owner repositories whenever a new repository appears or an existing legacy/dependency repository acquires a distinct active JANUS-native function.",
-  "capability_evidence": {
-    "schema": "janus.organism.historical_capability_evidence.v1",
-    "status": "CURATED_PARTIAL_HISTORICAL_EVIDENCE_NOT_RUNTIME_AUTHORITY",
-    "entries": {
-      "memory_cortex_search": {
-        "organ": "orchestrator",
-        "repository": "Hawkar-usls/Janus-Demiurge",
-        "commit": "2b8a48760c7074252943e02d826b1e5cb82fd798",
-        "path": ".github/workflows/janus-memory-cortex-growth.yml",
-        "blob": "ebf6b8d06e6c7693babcf3e686a498733bf9c9d0",
-        "run_id": 47174958036,
-        "job_id": 144498895381,
-        "observed_status": "PASS",
-        "limitation": "Active source hashes and FTS replay, G15 at run; no model inference or independent answer QA."
-      },
-      "cloud_state_recovery": {
-        "organ": "simulation_habitat",
-        "repository": "Hawkar-usls/Janus_Genesis",
-        "commit": "642ce693678f119b5e1c999cf46b79f20884f9be",
-        "path": ".github/workflows/janus-habitat-cloud-home-v1.yml",
-        "blob": "4192b3ee19a56b4ee482b4a9ceea0c5ee6a1e841",
-        "run_id": 47170821054,
-        "job_id": 144483837215,
-        "observed_status": "PASS",
-        "limitation": "Fresh cloud worker reconstructed checkpoint and staged Beetle context; not neural loading."
-      },
-      "beetle_discovery": {
-        "organ": "hypothesis_metabolism",
-        "repository": "Hawkar-usls/janus-lapis",
-        "commit": "f6a30b41fca4ce1dc636909e2c4c14b29891cbaf",
-        "path": ".github/workflows/universal-beetle-hourly.yml",
-        "blob": "1bb1dee34c0b9cf86ae5f3561f275d7e79296ac3",
-        "run_id": 47113744328,
-        "job_id": 144279054446,
-        "observed_status": "HOLD",
-        "limitation": "Validated checkpoints pushed; normal routing HOLD_SINGLE_RECEIVER_BACKLOG."
-      },
-      "scheduled_reliability": {
-        "organ": "orchestrator",
-        "repository": "Hawkar-usls/Janus-Demiurge",
-        "commit": "2b8a48760c7074252943e02d826b1e5cb82fd798",
-        "path": ".github/workflows/sentinel-cadence-audit.yml",
-        "blob": "2d846900930671e30cd649ee1949bdfaaa4f89e5",
-        "run_id": 47177549478,
-        "job_id": 144507454388,
-        "observed_status": "FAIL",
-        "limitation": "FAIL_REAL_GITHUB_24H_CRON_DELIVERY."
-      },
-      "peer_reception": {
-        "organ": "guardian_cortex",
-        "repository": "Hawkar-usls/Demi_Head",
-        "commit": "402f42826e01e7f56347cea2cac1b7afd2d53be5",
-        "path": ".github/workflows/essence-peer-mailbox-v10.yml",
-        "blob": "74d828e2d3a6d02a3babe0329317fb0cc198b347",
-        "run_id": 47099163371,
-        "job_id": 144228031812,
-        "observed_status": "FAIL",
-        "limitation": "HTTP 403 rate limit exceeded."
-      }
-    }
-  }
+  "next_review": "Re-audit owner repositories whenever a new repository appears or an existing legacy/dependency repository acquires a distinct active JANUS-native function."
 }
