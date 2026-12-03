@@ -237,17 +237,19 @@ def install_organism_tools(mcp: Any, api: Any, clip: Callable[[str], tuple[str, 
     @mcp.tool(name="janus.organism_map")
     def organism_map() -> dict[str, Any]:
         """Return JANUS topology, repository ecology and spiral/Tranception execution constitution with provenance."""
-        topology = api.get_file(root_repo, "organism/JANUS_ORGANISM_v1.json", "main")
-        execution = api.get_file(root_repo, "organism/JANUS_SPIRAL_TRANCEPTION_v1.2.json", "main")
-        ecology = api.get_file(root_repo, "organism/JANUS_REPOSITORY_ECOLOGY_v1.3.json", "main")
+        catalog_commit = api.get_main_head(root_repo)
+        topology = api.get_file(root_repo, "organism/JANUS_ORGANISM_v1.json", catalog_commit)
+        execution = api.get_file(root_repo, "organism/JANUS_SPIRAL_TRANCEPTION_v1.2.json", catalog_commit)
+        ecology = api.get_file(root_repo, "organism/JANUS_REPOSITORY_ECOLOGY_v1.3.json", catalog_commit)
         topology_content, topology_truncated = _parse_clipped_json(topology, clip)
         execution_content, execution_truncated = _parse_clipped_json(execution, clip)
         ecology_content, ecology_truncated = _parse_clipped_json(ecology, clip)
         # Preserve the historical base and expose the existing superseding delta.
-        ecology_current = api.get_file(root_repo, "organism/JANUS_REPOSITORY_ECOLOGY_v1.4.json", "main")
+        ecology_current = api.get_file(root_repo, "organism/JANUS_REPOSITORY_ECOLOGY_v1.4.json", catalog_commit)
         ecology_current_content, ecology_current_truncated = _parse_clipped_json(ecology_current, clip)
         return {
             "organism": "JANUS_FEDERATED_ORGANISM",
+            "catalog_commit": catalog_commit,
             "topology": {
                 "repo": topology["repo"],
                 "path": topology["path"],
