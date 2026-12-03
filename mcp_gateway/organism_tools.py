@@ -272,6 +272,12 @@ def install_organism_tools(mcp: Any, api: Any, clip: Callable[[str], tuple[str, 
             "boundary": "ORGANISM_MEMBERSHIP != AUTHORITY_INHERITANCE; SUBTISSUE_PARENT != AUTHORITY_INHERITANCE; SPIRAL_ASCENT != CLAIM_PROMOTION",
         }
 
+    @mcp.tool(name="janus.capability_evidence")
+    def capability_evidence(capability: str) -> dict[str, Any]:
+        """Look up one historical public capability by exact key; never authorize execution."""
+        from .capability_evidence import lookup
+        return lookup(api, root_repo, ORGAN_REPOS, capability)
+
     @mcp.tool(name="janus.spiral_pass")
     def spiral_pass(
         question: str,

@@ -182,3 +182,18 @@ Proposed next implementation: one bounded provider-specific projection into the 
 - Do not add cron schedules until existing HOME, Habitat, Cortex and dispatch wake scopes are reconciled; existing schedule reliability is not established.
 - Retain existing canonical ownership and default DENY. No new repository required by this selected audit.
 - No new runtime execution, deployment, credentials, authority or schedule change in OMNI R3. Full cross-repo import/call graph and experimental-branch search remain open.
+
+
+## OMNI R4.1 — capability awareness (2026-12-04)
+
+Add a partial historical evidence projection to the existing ecology JSON, not a competing organ map. The read-only MCP tool `janus.capability_evidence` accepts exact keys:
+
+- `memory_cortex_search`: PASS — Active source hashes and FTS replay, G15 at run; no model inference or independent answer QA.
+- `cloud_state_recovery`: PASS — Fresh cloud worker reconstructed checkpoint and staged Beetle context; not neural loading.
+- `beetle_discovery`: HOLD — Validated checkpoints pushed; normal routing HOLD_SINGLE_RECEIVER_BACKLOG.
+- `scheduled_reliability`: FAIL — FAIL_REAL_GITHUB_24H_CRON_DELIVERY.
+- `peer_reception`: FAIL — HTTP 403 rate limit exceeded.
+
+The tool pins the ecology to the root main HEAD, verifies Git blob hashes of the catalog and pinned workflow, checks the existing public organ allowlist, and compares current owner main HEAD to the historical commit. Matching HEAD is not a current runtime or run-receipt verification. Historical FAIL and HOLD are retained; missing keys require further search, never an assumption that a capability is absent. Maximum four read calls per known lookup, two for unknown, no action or write authority. API errors fail closed. Run IDs are curated from previous inspection, not independently revalidated by this lookup. No private locators are added. HOME is deliberately not added to the public gateway allowlist in this patch; existing root activation remains distinct.
+
+Offline isolated unit exam: 12/12 synthetic API tests PASS for the lookup module; tested code and test blobs 5d34a14a2b34040b9ec70a63d8bf3e74c0853e79 and 6256833f12f7a6f31484e002e68789f77148b8a3. Actual gateway registration, GitHub transport, full repository CI and native HOME/Demiurge use have not been executed. The branch is a draft proposal only. Before promotion, test the actual tool through a bounded native caller and compare a real matching HEAD, drift and UNKNOWN case. No new workflows, scheduled jobs, paid requests, state, model weights or authority changes.
