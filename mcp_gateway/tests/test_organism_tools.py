@@ -37,6 +37,7 @@ class OrganismToolsTests(unittest.TestCase):
             "materials_lab",
             "feline_timing_lab",
             "social_membrane",
+            "cinema",
         }
         self.assertEqual(expected, set(ORGAN_REPOS))
 

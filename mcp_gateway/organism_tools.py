@@ -28,6 +28,7 @@ ORGAN_REPOS: dict[str, str] = {
     "materials_lab": "Hawkar-usls/SCOBY-D0",
     "feline_timing_lab": "Hawkar-usls/Fast-CAT-SHAiTan",
     "social_membrane": "Hawkar-usls/janus-first-followers-club-",
+    "cinema": "Hawkar-usls/Janus_Cinema",
 }
 
 # Private node locators are never hard-coded into the public gateway source.
@@ -63,6 +64,7 @@ ORGAN_BOUNDARIES: dict[str, str] = {
     "materials_lab": "MATERIAL_CANDIDATE != FIELD_VALIDATION",
     "feline_timing_lab": "CANDIDATE_GEOMETRY != BIOLOGICAL_EVENT_TRUTH",
     "social_membrane": "PUBLIC_HANDSHAKE != CONSENT_OR_AUTHORITY",
+    "cinema": "CULTURAL_MECHANISM_CANDIDATE != ACQUIRED_ABILITY",
 }
 
 SPIRAL_STATE_CHANGE_REASONS = {
