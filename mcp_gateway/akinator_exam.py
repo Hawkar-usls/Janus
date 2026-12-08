@@ -66,9 +66,9 @@ def main():
         for f in forecasts:
             y=r["values"].get(f["question"])
             if type(y) is not bool: continue
-            row={**f,"target":k,"answer":y,"tachyon_prediction":next_pred if next_pred in (0,1) else None}
+            row={**f,"target":k,"answer":y,"tachyon_prediction":next_pred if f["question"]=="evidence_authority" and next_pred in (0,1) else None}
             scores.append(row)
-            next_pred=pred.observe(int(y))
+            if f["question"]=="evidence_authority": next_pred=pred.observe(int(y))
     metrics={m:sum((r[m]-int(r["answer"]))**2 for r in scores)/len(scores) if scores else None for m in ("neural","frequency","uniform")}
     result={"status":"SOURCE_DECLARATION_PILOT","train_members":train,"heldout_members":exam,"training_examples":len(samples),"weight_before":initial,"weight_after":learned,
             "weights_changed":initial!=learned,"brier":metrics,"verified_labels":len(scores),"source_reads":sum(r["status"]=="SOURCE_READ" for r in observations),
