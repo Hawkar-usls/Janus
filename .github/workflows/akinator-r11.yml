@@ -1,0 +1,38 @@
+name: AKINATOR R1.1 source inquiry
+on:
+  pull_request:
+    paths:
+      - 'mcp_gateway/akinator*.py'
+      - 'mcp_gateway/tests/test_akinator_inquiry.py'
+      - '.github/workflows/akinator-r11.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  exam:
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/checkout@v4
+        with:
+          repository: Hawkar-usls/janus-meta-registry
+          ref: 4ec27dd529b2be16dec245da26d16c0c627f78ef
+          path: historical-tachyon
+          persist-credentials: false
+          sparse-checkout: research/tachyon/chronos_native_r20.py
+          sparse-checkout-cone-mode: false
+      - run: python3 -m unittest discover -s mcp_gateway/tests -p test_akinator_inquiry.py
+      - run: python3 -m mcp_gateway.akinator_exam
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
+          TACHYON_SOURCE: historical-tachyon/research/tachyon/chronos_native_r20.py
+      - uses: actions/upload-artifact@v4
+        with:
+          name: akinator-r11-source-exam
+          path: |
+            akinator-r11-result.json
+            akinator-r11-weights.json
+          retention-days: 30

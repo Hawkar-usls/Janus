@@ -12,6 +12,7 @@ from .codex_handoff import prepare_codex_cloud_task
 from .codex_app_server import app_server_readiness
 from .github_api import GitHubAPI
 from .organism_tools import install_organism_tools
+from .akinator_inquiry import install_inquiry
 
 GITHUB_OWNER = os.getenv("JANUS_GITHUB_OWNER", "Hawkar-usls")
 REGISTRY_REPO = os.getenv("JANUS_REGISTRY_REPO", f"{GITHUB_OWNER}/janus-meta-registry")
@@ -164,6 +165,7 @@ def write_checkpoint(project: str, summary: str, state: str, evidence: list[str]
 
 
 install_organism_tools(mcp, api, _clip, CHECKPOINT_REPO)
+install_inquiry(mcp, api)
 
 
 if __name__ == "__main__":
