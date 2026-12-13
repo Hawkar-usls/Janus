@@ -157,7 +157,9 @@ class CapabilityTransport(unittest.TestCase):
                 result=rpc("initialize",{"protocolVersion":"2025-11-25","capabilities":{},"clientInfo":{"name":"omni-r51-exam","version":"1"}})
                 version=result["protocolVersion"]
                 rpc("notifications/initialized",notification=True)
-                self.assertIn("janus.capability_evidence",{x["name"] for x in rpc("tools/list")["tools"]})
+                registered_tools = {entry["name"] for entry in rpc("tools/list")["tools"]}
+                self.assertIn("janus.capability_evidence", registered_tools)
+                self.assertIn("janus.eye_scene", registered_tools)
                 self.assertEqual(tool("janus.health",{})["repository_ecology"],"1.4.0")
                 for key,expected,historical in [
                     ("matching","HISTORICAL_MATCHING_HEAD","PASS"),
