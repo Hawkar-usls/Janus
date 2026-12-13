@@ -11,6 +11,7 @@ HEX=re.compile(r"[0-9a-f]{64}")
 COMMIT=re.compile(r"[0-9a-f]{40}")
 ID=re.compile(r"(?:arxiv:[a-zA-Z0-9./_-]{1,80}|zenodo:[0-9]{1,20})")
 CAP=4096;BUDGET=8;MAX_DOC=1024*1024
+KEY_HOLD_REASON="KEY_PROVENANCE_REQUIRES_OWN_VERIFIER"
 def ck(ok,msg):
     if not ok:raise ValueError(msg)
 def canonical(o):return json.dumps(o,sort_keys=True,separators=(",",":"),ensure_ascii=False,allow_nan=False).encode()
@@ -35,8 +36,26 @@ def source(root):
     ck(m["documents"]==sorted(a) and m["verified_unique_source_bytes"]==sum(rs[x]["size"] for x in a),"MANIFEST_MEMBERSHIP")
     return s,m
 def initial():return {"schema":SCHEMA,"records":{},"sources_seen":0,"last_generation":-1,"last_manifest":None}
-def verify_doc(root,h,rec,manifest,commit):
+def is_key_only(origin):
+    provenance=origin.get("key_provenance")
+    if not isinstance(provenance,dict):
+        return False
+    target=provenance.get("target")
+    return (
+        isinstance(target,str)
+        and bool(target)
+        and origin.get("candidate_id")==f"KEY:{target}"
+        and origin.get("primary_id")==f"arxiv:{target}"
+        and provenance.get("repository")=="Hawkar-usls/Janus-Demiurge"
+        and "beetle_commit" not in origin
+        and "beetle_repository" not in origin
+    )
+
+def check_object_metadata(h,rec):
     ck(HEX.fullmatch(h) and type(rec["size"]) is int and 0<rec["size"]<=MAX_DOC,"OBJECT_METADATA")
+
+def verify_doc(root,h,rec,manifest,commit):
+    check_object_metadata(h,rec)
     o=rec["origin"];ck(o.get("kind")==PRIMARY and ID.fullmatch(o.get("primary_id","")) and HEX.fullmatch(o.get("provider_sha256","")) and COMMIT.fullmatch(o.get("beetle_commit","")),"ORIGIN")
     ck(o.get("beetle_repository")=="Hawkar-usls/janus-lapis","ORIGIN_REPOSITORY")
     p=root/"objects"/h[:2]/(h[2:]+".txt")
@@ -67,23 +86,96 @@ def scan(root,statepath,commit,budget=BUDGET):
         ck(checked(v)["witness"]["source_sha256"]==k and verify_packet(v),"QUEUE_INTEGRITY")
     ck(m["generation"]>=old["last_generation"],"SOURCE_ROLLBACK")
     if m["generation"]==old["last_generation"]:ck(m["receipt_sha256"]==old["last_manifest"],"GENERATION_CONFLICT")
-    eligible=[x for x in s["active"] if s["records"][x]["origin"].get("kind")==PRIMARY]
-    # deterministic content addressing; exact duplicate documents never restudied.
-    unseen=sorted(set(eligible)-set(old["records"]))
-    selected=unseen[:min(budget,CAP-len(old["records"]))]
+    records=s["records"]
+    primary={h for h in s["active"] if records[h]["origin"].get("kind")==PRIMARY}
+    unseen=sorted(primary-old["records"].keys())
+    # KEY uses a different provenance format. Keep these records outside the
+    # Beetle batch and out of the queue so a future verifier can reconsider them.
+    quarantine=[]
+    beetle_unseen=[]
+    for h in unseen:
+        if is_key_only(records[h]["origin"]):
+            check_object_metadata(h,records[h])
+            quarantine.append(h)
+        else:
+            beetle_unseen.append(h)
+    selected=beetle_unseen[:min(budget,CAP-len(old["records"]))]
     new={}
-    for h in selected:new[h]=verify_doc(root,h,s["records"][h],m,commit)
-    rows={**old["records"],**new};state={"schema":SCHEMA,"records":rows,"sources_seen":len(eligible),"last_generation":m["generation"],"last_manifest":m["receipt_sha256"]}
+    for h in selected:new[h]=verify_doc(root,h,records[h],m,commit)
+    rows={**old["records"],**new};state={"schema":SCHEMA,"records":rows,"sources_seen":len(primary),"last_generation":m["generation"],"last_manifest":m["receipt_sha256"]}
     if seal(state)!=seal(old):write(statepath,state)
-    return seal({"schema":"janus.h38k.scan.v1","source_commit":commit,"cortex_generation":m["generation"],"manifest_sha256":m["receipt_sha256"],"active_docs":len(s["active"]),"active_source_bytes":m["verified_unique_source_bytes"],"primary_docs":len(eligible),"already_seen":len(set(eligible)&set(old["records"])),"new_verified_operational_packets":len(new),"total_packets":len(rows),"remaining_unseen":len(unseen)-len(new),"capacity_hold":len(rows)>=CAP,"new_source_sha256":sorted(new),"scientific_claims_admitted":0,"neural_training_admitted":0,"production":False})
+    return seal({
+        "schema":"janus.h38k.scan.v1","source_commit":commit,"cortex_generation":m["generation"],
+        "manifest_sha256":m["receipt_sha256"],"active_docs":len(s["active"]),
+        "active_source_bytes":m["verified_unique_source_bytes"],"primary_docs":len(primary),
+        "already_seen":len(primary & old["records"].keys()),"new_verified_operational_packets":len(new),
+        "total_packets":len(rows),"remaining_unseen":len(unseen)-len(new),
+        "remaining_beetle_unseen":len(beetle_unseen)-len(new),
+        "quarantined_primary_docs":len(quarantine),
+        "quarantine_sample":[{"source_sha256":h,"reason":KEY_HOLD_REASON} for h in quarantine[:BUDGET]],
+        "capacity_hold":len(rows)>=CAP,"new_source_sha256":sorted(new),
+        "scientific_claims_admitted":0,"neural_training_admitted":0,"production":False,
+    })
 class Tests(unittest.TestCase):
+    def publish_fixture(self,root,records):
+        hashes=sorted(records)
+        state={"schema":SRC_SCHEMA,"generation":0,"active":hashes,"pending":[],"records":records}
+        manifest=seal({"schema":SRC_SCHEMA,"generation":0,"documents":hashes,"verified_unique_source_bytes":sum(rec["size"] for rec in records.values())})
+        write(root/"STATE.json",state)
+        write(root/"generations/000000.json",manifest)
+        write(root/"CURRENT.json",{"schema":SRC_SCHEMA,"generation":0,"manifest_path":"generations/000000.json","manifest_sha256":manifest["receipt_sha256"]})
+
     def fixture(self,root):
         h=digest(b"Title\n\nPublic metadata description with sufficient content.\n");raw=b"Title\n\nPublic metadata description with sufficient content.\n";p=root/"objects"/h[:2]/(h[2:]+".txt");p.parent.mkdir(parents=True);p.write_bytes(raw)
         o={"kind":PRIMARY,"primary_id":"arxiv:2611.00001","provider_sha256":"1"*64,"beetle_repository":"Hawkar-usls/janus-lapis","beetle_commit":"2"*40}
-        st={"schema":SRC_SCHEMA,"generation":0,"active":[h],"pending":[],"records":{h:{"size":len(raw),"origin":o}}}
-        manifest=seal({"schema":SRC_SCHEMA,"generation":0,"documents":[h],"verified_unique_source_bytes":len(raw)})
-        write(root/"STATE.json",st);write(root/"generations/000000.json",manifest);write(root/"CURRENT.json",{"schema":SRC_SCHEMA,"generation":0,"manifest_path":"generations/000000.json","manifest_sha256":manifest["receipt_sha256"]})
+        self.publish_fixture(root,{h:{"size":len(raw),"origin":o}})
         return h,p
+
+    def test_key_only_origin_does_not_consume_beetle_budget(self):
+        with tempfile.TemporaryDirectory() as td:
+            root=Path(td)/"source"
+            beetle_hash,_=self.fixture(root)
+            raw=b"KEY provenance fixture 3"
+            key_hash=digest(raw)
+            self.assertLess(key_hash,beetle_hash)
+            key_path=root/"objects"/key_hash[:2]/(key_hash[2:]+".txt")
+            key_path.parent.mkdir(parents=True)
+            key_path.write_bytes(raw)
+            records=read(root/"STATE.json")["records"]
+            records[key_hash]={"size":len(raw),"origin":{
+                "kind":PRIMARY,"primary_id":"arxiv:2611.00002","provider_sha256":"1"*64,
+                "candidate_id":"KEY:2611.00002","key_provenance":{
+                    "repository":"Hawkar-usls/Janus-Demiurge","target":"2611.00002","commit":"2"*40,
+                },
+            }}
+            self.publish_fixture(root,records)
+            queue=Path(td)/"queue.json"
+            report=scan(root,queue,"3"*40,budget=1)
+            self.assertEqual(report["new_source_sha256"],[beetle_hash])
+            self.assertEqual(report["quarantined_primary_docs"],1)
+            self.assertEqual(report["quarantine_sample"],[{"source_sha256":key_hash,"reason":KEY_HOLD_REASON}])
+            self.assertEqual((report["remaining_unseen"],report["remaining_beetle_unseen"]),(1,0))
+            self.assertEqual((report["scientific_claims_admitted"],report["neural_training_admitted"]),(0,0))
+            self.assertEqual(list(read(queue)["records"]),[beetle_hash])
+            original_queue=queue.read_bytes()
+            replay=scan(root,queue,"3"*40,budget=1)
+            self.assertEqual(replay["new_verified_operational_packets"],0)
+            self.assertEqual(replay["quarantine_sample"],report["quarantine_sample"])
+            self.assertEqual(queue.read_bytes(),original_queue)
+
+    def test_malformed_beetle_origin_still_fails(self):
+        with tempfile.TemporaryDirectory() as td:
+            root=Path(td)/"source"
+            h,_=self.fixture(root)
+            records=read(root/"STATE.json")["records"]
+            del records[h]["origin"]["beetle_commit"]
+            records[h]["origin"]["key_provenance"]={}
+            self.publish_fixture(root,records)
+            queue=Path(td)/"queue.json"
+            with self.assertRaisesRegex(ValueError,"ORIGIN"):
+                scan(root,queue,"3"*40)
+            self.assertFalse(queue.exists())
+
     def test_restart_and_dedup(self):
         with tempfile.TemporaryDirectory() as td:
             r=Path(td)/"src";h,p=self.fixture(r);q=Path(td)/"queue.json";a=scan(r,q,"3"*40);raw=q.read_bytes();b=scan(r,q,"3"*40)
