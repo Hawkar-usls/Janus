@@ -1,0 +1,217 @@
+{
+  "schema": "janus.rowan.credit_homeostasis.r1.synthetic.v1",
+  "status": "ENGINEERING_SYNTHETIC_PASS__PROVIDER_HOLD",
+  "passed": 28,
+  "total": 28,
+  "provider_calls": 0,
+  "production_authority": false,
+  "live_submission_authority": false,
+  "units": "integer hundredths of a credit; time seconds",
+  "limitations": [
+    "CAS is sequential interleaving simulation, not distributed atomicity",
+    "provider assurances are hypothetical fixtures, not authenticated",
+    "cost estimates are not upper bounds",
+    "no real provider retrieval or model execution"
+  ],
+  "cases": [
+    {
+      "group": "balance",
+      "name": "valid balance",
+      "actual": "SIMULATED_ALLOW",
+      "expected": "SIMULATED_ALLOW",
+      "pass": true
+    },
+    {
+      "group": "balance",
+      "name": "unknown weekly",
+      "actual": "HOLD_BALANCE",
+      "expected": "HOLD_BALANCE",
+      "pass": true
+    },
+    {
+      "group": "balance",
+      "name": "insufficient after floor",
+      "actual": "HOLD_BUDGET",
+      "expected": "HOLD_BUDGET",
+      "pass": true
+    },
+    {
+      "group": "balance",
+      "name": "reset reached",
+      "actual": "HOLD_BALANCE",
+      "expected": "HOLD_BALANCE",
+      "pass": true
+    },
+    {
+      "group": "paid",
+      "name": "non-synthetic snapshot",
+      "actual": "HOLD_PROVIDER",
+      "expected": "HOLD_PROVIDER",
+      "pass": true
+    },
+    {
+      "group": "paid",
+      "name": "paid fallback unknown",
+      "actual": "HOLD_PROVIDER",
+      "expected": "HOLD_PROVIDER",
+      "pass": true
+    },
+    {
+      "group": "paid",
+      "name": "topup not blocked",
+      "actual": "HOLD_PROVIDER",
+      "expected": "HOLD_PROVIDER",
+      "pass": true
+    },
+    {
+      "group": "paid",
+      "name": "soft cap only",
+      "actual": "HOLD_PROVIDER",
+      "expected": "HOLD_PROVIDER",
+      "pass": true
+    },
+    {
+      "group": "cas",
+      "name": "first reservation",
+      "actual": "SIMULATED_ALLOW",
+      "expected": "SIMULATED_ALLOW",
+      "pass": true
+    },
+    {
+      "group": "cas",
+      "name": "stale second writer",
+      "actual": "HOLD_CAS",
+      "expected": "HOLD_CAS",
+      "pass": true
+    },
+    {
+      "group": "cas",
+      "name": "duplicate intent",
+      "actual": "HOLD_DUPLICATE",
+      "expected": "HOLD_DUPLICATE",
+      "pass": true
+    },
+    {
+      "group": "cas",
+      "name": "fresh writer exceeds remaining",
+      "actual": "HOLD_BUDGET",
+      "expected": "HOLD_BUDGET",
+      "pass": true
+    },
+    {
+      "group": "api",
+      "name": "unavailable",
+      "actual": "HOLD_API",
+      "expected": "HOLD_API",
+      "pass": true
+    },
+    {
+      "group": "api",
+      "name": "partial",
+      "actual": "HOLD_API",
+      "expected": "HOLD_API",
+      "pass": true
+    },
+    {
+      "group": "api",
+      "name": "stale",
+      "actual": "HOLD_BALANCE",
+      "expected": "HOLD_BALANCE",
+      "pass": true
+    },
+    {
+      "group": "api",
+      "name": "future timestamp",
+      "actual": "HOLD_BALANCE",
+      "expected": "HOLD_BALANCE",
+      "pass": true
+    },
+    {
+      "group": "recovery",
+      "name": "verified saved",
+      "actual": "COLLECT_ONLY",
+      "expected": "COLLECT_ONLY",
+      "pass": true
+    },
+    {
+      "group": "recovery",
+      "name": "not saved",
+      "actual": "HOLD_NO_RETRY",
+      "expected": "HOLD_NO_RETRY",
+      "pass": true
+    },
+    {
+      "group": "recovery",
+      "name": "wrong identity",
+      "actual": "HOLD_IDENTITY",
+      "expected": "HOLD_IDENTITY",
+      "pass": true
+    },
+    {
+      "group": "recovery",
+      "name": "ambiguous intent freeze",
+      "actual": "HOLD_UNCERTAIN",
+      "expected": "HOLD_UNCERTAIN",
+      "pass": true
+    },
+    {
+      "group": "cost",
+      "name": "rate replay",
+      "actual": 1000,
+      "expected": 1000,
+      "pass": true
+    },
+    {
+      "group": "cost",
+      "name": "unknown hardware",
+      "actual": null,
+      "expected": null,
+      "pass": true
+    },
+    {
+      "group": "cost",
+      "name": "invalid duration",
+      "actual": null,
+      "expected": null,
+      "pass": true
+    },
+    {
+      "group": "cost",
+      "name": "bound below cap",
+      "actual": "HOLD_COST",
+      "expected": "HOLD_COST",
+      "pass": true
+    },
+    {
+      "group": "regression",
+      "name": "null external reservation",
+      "actual": "HOLD_BALANCE",
+      "expected": "HOLD_BALANCE",
+      "pass": true
+    },
+    {
+      "group": "regression",
+      "name": "absent snapshot",
+      "actual": "HOLD_API",
+      "expected": "HOLD_API",
+      "pass": true
+    },
+    {
+      "group": "regression",
+      "name": "invalid ledger amount",
+      "actual": "HOLD_STATE",
+      "expected": "HOLD_STATE",
+      "pass": true
+    },
+    {
+      "group": "regression",
+      "name": "rejections do not mutate",
+      "actual": "{\"version\":0,\"intents\":{},\"frozen\":false}",
+      "expected": "{\"version\":0,\"intents\":{},\"frozen\":false}",
+      "pass": true
+    }
+  ],
+  "source_commit": "b743387624b6208aa55d7046d08264a9f24a7e0b",
+  "source_blob": "0d182a714e3c5ce65977af875d02e2f68a0e0742",
+  "execution": "isolated JavaScript tool runtime; not GitHub Actions"
+}
