@@ -68,7 +68,8 @@
     "janus.spiral_pass",
     "janus.validate_spiral_transition",
     "janus.search_organ",
-    "janus.read_organ"
+    "janus.read_organ",
+    "janus.capability_evidence"
   ],
   "writes_to_member_repositories": false,
   "claim_boundary": [
@@ -86,5 +87,7 @@
     "SIMULATION != WORLD_EVIDENCE",
     "MEASUREMENT != MECHANISM",
     "ARTIFACT != INDEPENDENT_REPLICATION"
-  ]
+  ],
+  "repository_ecology_current": "organism/JANUS_REPOSITORY_ECOLOGY_v1.4.json",
+  "repository_ecology_current_version": "1.4.0"
 }

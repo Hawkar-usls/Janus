@@ -53,3 +53,10 @@ JANUS_ALLOW_WRITES=0
 ```
 
 Only after read-only inspection passes should a separate fine-grained Contents-write token and dedicated branch be considered.
+
+
+## OMNI R5.1 — functional admission candidate (2026-12-04)
+
+The Gateway advertises Ecology 1.4, preserves the base 1.3 label, and reads all four organism map documents from one immutable root commit. The link descriptor preserves the original base fields while exposing the current delta and the capability lookup tool.
+
+The existing MCP Gateway CI discovers `test_capability_transport.py`. It starts the actual SDK Streamable HTTP server on loopback and exercises initialize/initialized, discovery, health and four capability calls, using a local GitHub HTTP fixture and the real GitHubAPI code (not a mock method). No credentials, external network, model, write or dispatch is required by the exam. Separately checks the candidate catalog's five entries. Production calls still use the actual main HEAD; the fixture is only in the test process. Source blob and job existence of the five historical entries have been rechecked via GitHub read access. Historical scientific status is not identical to CI status. The new exam is pending until the exact candidate head passes; it does not establish live upstream availability, deployment or native HOME use. No schedule or authorization change.
