@@ -1,8 +1,45 @@
 {
-  "last_generation": 36,
-  "last_manifest": "efe1cbc4fcda848290c3a310f0036e9eea1fc801defeedb6b0c6e5c5019b0b91",
-  "receipt_sha256": "54024ac44eace11d2de07fc2aeb29a7debba28c95f925029fdd91603639edb55",
+  "last_generation": 39,
+  "last_manifest": "dad1cf83bb07bcfb83a03e58b742d7e589f699fa57e4b8d4caf6f5716e8bbd3e",
+  "receipt_sha256": "ebcb2a00f2f240b59e1d0b43dd0d1554354836ca3978dca6f50c4de33c17c968",
   "records": {
+    "00f6a068381a9be970f80a5e2b904f463ef4e07255117df2417a6b032d3e959c": {
+      "atoms": [
+        {
+          "left": "fetch_00f6a068381a9be9",
+          "positive": true,
+          "rel": "BEFORE",
+          "right": "store_00f6a068381a9be9"
+        },
+        {
+          "left": "store_00f6a068381a9be9",
+          "positive": true,
+          "rel": "BEFORE",
+          "right": "publish_00f6a068381a9be9"
+        }
+      ],
+      "derived": {
+        "left": "fetch_00f6a068381a9be9",
+        "positive": true,
+        "rel": "BEFORE",
+        "right": "publish_00f6a068381a9be9"
+      },
+      "kind": "VERIFIED_OPERATIONAL_PROVENANCE_NOT_SCIENTIFIC_FACT",
+      "model_training_allowed": false,
+      "receipt_sha256": "3126d180d386480aedf0a0654fd6ab42200ffc535787da1e88c3a0db463b2806",
+      "scientific_truth": false,
+      "training_status": "QUARANTINED_PENDING_SEPARATE_SEMANTIC_EXAM",
+      "witness": {
+        "beetle_commit": "2d1f88c6040162d9e7cfa9355c111cef10714599",
+        "cortex_commit": "07110c734e6faff035ecf326b3a1f4cba6f38c00",
+        "generation": 39,
+        "manifest_sha256": "dad1cf83bb07bcfb83a03e58b742d7e589f699fa57e4b8d4caf6f5716e8bbd3e",
+        "primary_id": "zenodo:25294789",
+        "provider_sha256": "c882ad644b6d6cb011e0d32b515feff7f3ba59b3ec1c59fef21def4691bd7aa4",
+        "source_bytes": 359,
+        "source_sha256": "00f6a068381a9be970f80a5e2b904f463ef4e07255117df2417a6b032d3e959c"
+      }
+    },
     "0114277be43669a6267a482110b3098446cdbc77ead288272f9776dbf7c6d605": {
       "atoms": [
         {
@@ -558,6 +595,43 @@
         "source_sha256": "0328ecd50b29eb59cc0eb2a07c363722d151a9d1b377df9df6af87f77df0a10c"
       }
     },
+    "04a0128ed257a0253c0d6998dc97f843690c6dac21431b30290146ce6658b659": {
+      "atoms": [
+        {
+          "left": "fetch_04a0128ed257a025",
+          "positive": true,
+          "rel": "BEFORE",
+          "right": "store_04a0128ed257a025"
+        },
+        {
+          "left": "store_04a0128ed257a025",
+          "positive": true,
+          "rel": "BEFORE",
+          "right": "publish_04a0128ed257a025"
+        }
+      ],
+      "derived": {
+        "left": "fetch_04a0128ed257a025",
+        "positive": true,
+        "rel": "BEFORE",
+        "right": "publish_04a0128ed257a025"
+      },
+      "kind": "VERIFIED_OPERATIONAL_PROVENANCE_NOT_SCIENTIFIC_FACT",
+      "model_training_allowed": false,
+      "receipt_sha256": "aa04754a406b77fa16c6047ddbd0ccc10bdaaefcf3dcda6a12453d04daf1c8f4",
+      "scientific_truth": false,
+      "training_status": "QUARANTINED_PENDING_SEPARATE_SEMANTIC_EXAM",
+      "witness": {
+        "beetle_commit": "7282c74cf712793026d2b8e381f86b14fed3e42e",
+        "cortex_commit": "07110c734e6faff035ecf326b3a1f4cba6f38c00",
+        "generation": 39,
+        "manifest_sha256": "dad1cf83bb07bcfb83a03e58b742d7e589f699fa57e4b8d4caf6f5716e8bbd3e",
+        "primary_id": "zenodo:25320741",
+        "provider_sha256": "3eca2bd48167d862aff8a57c449fa1b8c91ce51427257606906ba8f0ce134c3c",
+        "source_bytes": 4043,
+        "source_sha256": "04a0128ed257a0253c0d6998dc97f843690c6dac21431b30290146ce6658b659"
+      }
+    },
     "04a7663faffd47d49b89026e733f941930389e774cba3a1bf1a401ce947981dd": {
       "atoms": [
         {
@@ -817,6 +891,43 @@
         "source_sha256": "05c6430a6129f193a2d1dd04f36b272e31633667bce896e884076dca58b3da1b"
       }
     },
+    "0644d0db4084de4f1791eeb3f35b833c26b3f283d236829e5b28b758f1b93956": {
+      "atoms": [
+        {
+          "left": "fetch_0644d0db4084de4f",
+          "positive": true,
+          "rel": "BEFORE",
+          "right": "store_0644d0db4084de4f"
+        },
+        {
+          "left": "store_0644d0db4084de4f",
+          "positive": true,
+          "rel": "BEFORE",
+          "right": "publish_0644d0db4084de4f"
+        }
+      ],
+      "derived": {
+        "left": "fetch_0644d0db4084de4f",
+        "positive": true,
+        "rel": "BEFORE",
+        "right": "publish_0644d0db4084de4f"
+      },
+      "kind": "VERIFIED_OPERATIONAL_PROVENANCE_NOT_SCIENTIFIC_FACT",
+      "model_training_allowed": false,
+      "receipt_sha256": "deec088db9b5ed998d1adb5655a3e28ac53b386510994d7f60818bfbf96de33f",
+      "scientific_truth": false,
+      "training_status": "QUARANTINED_PENDING_SEPARATE_SEMANTIC_EXAM",
+      "witness": {
+        "beetle_commit": "5280d393eeac978dd2b8255da0504739726ecd7b",
+        "cortex_commit": "07110c734e6faff035ecf326b3a1f4cba6f38c00",
+        "generation": 39,
+        "manifest_sha256": "dad1cf83bb07bcfb83a03e58b742d7e589f699fa57e4b8d4caf6f5716e8bbd3e",
+        "primary_id": "zenodo:25305831",
+        "provider_sha256": "a68ab111bc6c2b640c46208679a53cb15df536d4e26e357d600380fe76e869f0",
+        "source_bytes": 7166,
+        "source_sha256": "0644d0db4084de4f1791eeb3f35b833c26b3f283d236829e5b28b758f1b93956"
+      }
+    },
     "0652f8a0fb9d41cd7d574b20ecb7c2d917aaf554d7e5d689b117581fb6e9958b": {
       "atoms": [
         {
@@ -852,6 +963,43 @@
         "provider_sha256": "671b485c9e35273e3348f27167e4c6e57bece3e5cd68eb4150939c0f21eec4de",
         "source_bytes": 1118,
         "source_sha256": "0652f8a0fb9d41cd7d574b20ecb7c2d917aaf554d7e5d689b117581fb6e9958b"
+      }
+    },
+    "065391ea5780ed8e87e680c34e984ee13efc47522d39a4b4abd699c19c063b2b": {
+      "atoms": [
+        {
+          "left": "fetch_065391ea5780ed8e",
+          "positive": true,
+          "rel": "BEFORE",
+          "right": "store_065391ea5780ed8e"
+        },
+        {
+          "left": "store_065391ea5780ed8e",
+          "positive": true,
+          "rel": "BEFORE",
+          "right": "publish_065391ea5780ed8e"
+        }
+      ],
+      "derived": {
+        "left": "fetch_065391ea5780ed8e",
+        "positive": true,
+        "rel": "BEFORE",
+        "right": "publish_065391ea5780ed8e"
+      },
+      "kind": "VERIFIED_OPERATIONAL_PROVENANCE_NOT_SCIENTIFIC_FACT",
+      "model_training_allowed": false,
+      "receipt_sha256": "fbdfd3ea1aae12ab3500e530965691bbf52850a686690a6901b3baa875e2cd58",
+      "scientific_truth": false,
+      "training_status": "QUARANTINED_PENDING_SEPARATE_SEMANTIC_EXAM",
+      "witness": {
+        "beetle_commit": "142c61b4dcc41f790a821fbdc65d128c83b6964a",
+        "cortex_commit": "07110c734e6faff035ecf326b3a1f4cba6f38c00",
+        "generation": 39,
+        "manifest_sha256": "dad1cf83bb07bcfb83a03e58b742d7e589f699fa57e4b8d4caf6f5716e8bbd3e",
+        "primary_id": "zenodo:25344526",
+        "provider_sha256": "42c200a9acb73940cebb3831782c06bf74c8bf9ee6119518b379310b1e67f7d0",
+        "source_bytes": 57989,
+        "source_sha256": "065391ea5780ed8e87e680c34e984ee13efc47522d39a4b4abd699c19c063b2b"
       }
     },
     "065b22bc94f01d60f9e5cc4be3d328212ada88be870771a369d377285e9d9547": {
@@ -926,6 +1074,43 @@
         "provider_sha256": "effec3a62e23e150b474189017bbfc0bb0768c6e4e9e9472afb3f2537121c909",
         "source_bytes": 1955,
         "source_sha256": "065bb5275b6aea4dc43c967337b3064acfe332eee56ec1b50d9b4f30a1489fe4"
+      }
+    },
+    "066f69e57ec90a191630f9f017e31674a5a26812f438ba269b3456f5ed492f53": {
+      "atoms": [
+        {
+          "left": "fetch_066f69e57ec90a19",
+          "positive": true,
+          "rel": "BEFORE",
+          "right": "store_066f69e57ec90a19"
+        },
+        {
+          "left": "store_066f69e57ec90a19",
+          "positive": true,
+          "rel": "BEFORE",
+          "right": "publish_066f69e57ec90a19"
+        }
+      ],
+      "derived": {
+        "left": "fetch_066f69e57ec90a19",
+        "positive": true,
+        "rel": "BEFORE",
+        "right": "publish_066f69e57ec90a19"
+      },
+      "kind": "VERIFIED_OPERATIONAL_PROVENANCE_NOT_SCIENTIFIC_FACT",
+      "model_training_allowed": false,
+      "receipt_sha256": "37c4050cd94fa377ba2aa8610a68c44fee0f809db8a74969fc792bea5a211eed",
+      "scientific_truth": false,
+      "training_status": "QUARANTINED_PENDING_SEPARATE_SEMANTIC_EXAM",
+      "witness": {
+        "beetle_commit": "7282c74cf712793026d2b8e381f86b14fed3e42e",
+        "cortex_commit": "07110c734e6faff035ecf326b3a1f4cba6f38c00",
+        "generation": 39,
+        "manifest_sha256": "dad1cf83bb07bcfb83a03e58b742d7e589f699fa57e4b8d4caf6f5716e8bbd3e",
+        "primary_id": "arxiv:2612.23184v2",
+        "provider_sha256": "a1d72c5e316b22d764667df5ef7ca4c5ad5b32e6cf5f78f270dda4ecc00b71dc",
+        "source_bytes": 1598,
+        "source_sha256": "066f69e57ec90a191630f9f017e31674a5a26812f438ba269b3456f5ed492f53"
       }
     },
     "067062801fcaac0cd9bca20afa03c6ebfc57483fcf17fb134e1d2b66fe2b77cb": {
@@ -1446,6 +1631,43 @@
         "source_sha256": "08d4001fde2cbda36a1d4b69c7c5d5d4fb290869e28525eb297570cc420bedc8"
       }
     },
+    "08dc022b723da88c79409207d70c1a3669f4b6f21d5e757cbad9806713662ccd": {
+      "atoms": [
+        {
+          "left": "fetch_08dc022b723da88c",
+          "positive": true,
+          "rel": "BEFORE",
+          "right": "store_08dc022b723da88c"
+        },
+        {
+          "left": "store_08dc022b723da88c",
+          "positive": true,
+          "rel": "BEFORE",
+          "right": "publish_08dc022b723da88c"
+        }
+      ],
+      "derived": {
+        "left": "fetch_08dc022b723da88c",
+        "positive": true,
+        "rel": "BEFORE",
+        "right": "publish_08dc022b723da88c"
+      },
+      "kind": "VERIFIED_OPERATIONAL_PROVENANCE_NOT_SCIENTIFIC_FACT",
+      "model_training_allowed": false,
+      "receipt_sha256": "0edbc3aad5154000cdeaf19490695d63f981597ca2e4fa787cc2ae890e5492f5",
+      "scientific_truth": false,
+      "training_status": "QUARANTINED_PENDING_SEPARATE_SEMANTIC_EXAM",
+      "witness": {
+        "beetle_commit": "5280d393eeac978dd2b8255da0504739726ecd7b",
+        "cortex_commit": "07110c734e6faff035ecf326b3a1f4cba6f38c00",
+        "generation": 39,
+        "manifest_sha256": "dad1cf83bb07bcfb83a03e58b742d7e589f699fa57e4b8d4caf6f5716e8bbd3e",
+        "primary_id": "zenodo:25307080",
+        "provider_sha256": "cacd772e04135bcf9ca3bc742e5e62812b8ab41379470cd3230e3037df128c5d",
+        "source_bytes": 1833,
+        "source_sha256": "08dc022b723da88c79409207d70c1a3669f4b6f21d5e757cbad9806713662ccd"
+      }
+    },
     "091ea338586e4707fbc932b4d754ae1a8aa567676143a533fe1674d8577bf5b5": {
       "atoms": [
         {
@@ -1853,6 +2075,43 @@
         "source_sha256": "0a5f027653f3a37e5ff20120bdeca1a7c0dbac806cadcb02801daf5a59e92b93"
       }
     },
+    "0a7c7a47935934d024cc97c9ebb294ac65f4ae892d53f9c802ae6a8b870a3eef": {
+      "atoms": [
+        {
+          "left": "fetch_0a7c7a47935934d0",
+          "positive": true,
+          "rel": "BEFORE",
+          "right": "store_0a7c7a47935934d0"
+        },
+        {
+          "left": "store_0a7c7a47935934d0",
+          "positive": true,
+          "rel": "BEFORE",
+          "right": "publish_0a7c7a47935934d0"
+        }
+      ],
+      "derived": {
+        "left": "fetch_0a7c7a47935934d0",
+        "positive": true,
+        "rel": "BEFORE",
+        "right": "publish_0a7c7a47935934d0"
+      },
+      "kind": "VERIFIED_OPERATIONAL_PROVENANCE_NOT_SCIENTIFIC_FACT",
+      "model_training_allowed": false,
+      "receipt_sha256": "bcfee0ae079463e096f5def114ab8b2e580260992c0937038a56c95cf7a823e1",
+      "scientific_truth": false,
+      "training_status": "QUARANTINED_PENDING_SEPARATE_SEMANTIC_EXAM",
+      "witness": {
+        "beetle_commit": "a82d77b327185f3df56ba2decbf48d7770c3c657",
+        "cortex_commit": "07110c734e6faff035ecf326b3a1f4cba6f38c00",
+        "generation": 39,
+        "manifest_sha256": "dad1cf83bb07bcfb83a03e58b742d7e589f699fa57e4b8d4caf6f5716e8bbd3e",
+        "primary_id": "zenodo:25323677",
+        "provider_sha256": "50a698be08ebf3656f46404c911d606bdcc1a1ab495c739bd18c8c4f767a172e",
+        "source_bytes": 460,
+        "source_sha256": "0a7c7a47935934d024cc97c9ebb294ac65f4ae892d53f9c802ae6a8b870a3eef"
+      }
+    },
     "0ac27478f30bfeca13639fc98605c447e9d1c9098b7e39760de849e0a7f2c8d9": {
       "atoms": [
         {
@@ -2258,6 +2517,43 @@
         "provider_sha256": "edf9340a23fe71026099198ba47a71e9cfdd3e7fdb9dbb5f13eaa1e865b6a7c6",
         "source_bytes": 1869,
         "source_sha256": "0c50a47b6c1a0175ee885550fee0ded020e0aa0a2dc6c4dd51145035b2f8b424"
+      }
+    },
+    "0c60734f9d28bd4756e44f7c54f82f9f0e831a94dac6a1f04059fe5cec80f56c": {
+      "atoms": [
+        {
+          "left": "fetch_0c60734f9d28bd47",
+          "positive": true,
+          "rel": "BEFORE",
+          "right": "store_0c60734f9d28bd47"
+        },
+        {
+          "left": "store_0c60734f9d28bd47",
+          "positive": true,
+          "rel": "BEFORE",
+          "right": "publish_0c60734f9d28bd47"
+        }
+      ],
+      "derived": {
+        "left": "fetch_0c60734f9d28bd47",
+        "positive": true,
+        "rel": "BEFORE",
+        "right": "publish_0c60734f9d28bd47"
+      },
+      "kind": "VERIFIED_OPERATIONAL_PROVENANCE_NOT_SCIENTIFIC_FACT",
+      "model_training_allowed": false,
+      "receipt_sha256": "b83555f056d7e06947252ebcacd67feb44578223d217c8514e09fd96938ee2c3",
+      "scientific_truth": false,
+      "training_status": "QUARANTINED_PENDING_SEPARATE_SEMANTIC_EXAM",
+      "witness": {
+        "beetle_commit": "5280d393eeac978dd2b8255da0504739726ecd7b",
+        "cortex_commit": "07110c734e6faff035ecf326b3a1f4cba6f38c00",
+        "generation": 39,
+        "manifest_sha256": "dad1cf83bb07bcfb83a03e58b742d7e589f699fa57e4b8d4caf6f5716e8bbd3e",
+        "primary_id": "zenodo:24027284",
+        "provider_sha256": "0f1cf84fe8061ec28d5a71a7d72738c2a999aa90314a364987f5e2782076d347",
+        "source_bytes": 2270,
+        "source_sha256": "0c60734f9d28bd4756e44f7c54f82f9f0e831a94dac6a1f04059fe5cec80f56c"
       }
     },
     "0ca58dff71ab8e4870ed38b2431d9979f6e42e09bccde30f3beb7f8afe60a92f": {
@@ -8589,5 +8885,5 @@
     }
   },
   "schema": "janus.h38k.intake.v1",
-  "sources_seen": 1149
+  "sources_seen": 1270
 }
