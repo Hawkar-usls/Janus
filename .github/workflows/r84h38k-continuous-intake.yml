@@ -75,6 +75,7 @@ jobs:
           path: state
           sparse-checkout: data/h38k-intake
           fetch-depth: 1
+          persist-credentials: true
       - name: Bounded source scan
         run: |
           set -euo pipefail
@@ -83,8 +84,6 @@ jobs:
           test -z "$(git -C upstream status --porcelain)"
       - name: Persist only isolated research state with bounded conflict recovery
         working-directory: state
-        env:
-          H38K_SOURCE_COMMIT: ${{ github.sha }}
         run: |
           set -euo pipefail
           git config user.name 'janus-h38k-intake[bot]'
