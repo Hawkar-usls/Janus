@@ -81,26 +81,44 @@ jobs:
           src="$(git -C upstream rev-parse HEAD)"
           python code/research/h38k/continuous_intake.py --source upstream/data/memory-cortex --commit "$src" --state state/data/h38k-intake/queue.json --report "$RUNNER_TEMP/scan.json"
           test -z "$(git -C upstream status --porcelain)"
-      - name: Persist only isolated research state
+      - name: Persist only isolated research state with bounded conflict recovery
         working-directory: state
+        env:
+          H38K_SOURCE_COMMIT: ${{ github.sha }}
         run: |
           set -euo pipefail
           git config user.name 'janus-h38k-intake[bot]'
           git config user.email 'janus-h38k-intake[bot]@users.noreply.github.com'
-          git add -- data/h38k-intake/queue.json
-          python - <<'PY'
+          src="$(git -C ../upstream rev-parse HEAD)"
+          for attempt in 1 2 3; do
+            # Always rebase the deterministic scan on the latest remote queue.
+            git fetch origin refs/heads/h38k-intake-state
+            git reset --hard FETCH_HEAD
+            python ../code/research/h38k/continuous_intake.py \
+              --source ../upstream/data/memory-cortex --commit "$src" \
+              --state data/h38k-intake/queue.json --report "$RUNNER_TEMP/scan.json"
+            git add -- data/h38k-intake/queue.json
+            python - <<'PY'
           import subprocess
-          paths=subprocess.check_output(['git','diff','--cached','--name-only','-z']).split(b'\0')
+          paths=subprocess.check_output(['git','diff','--cached','--name-only','-z']).split(b'\\0')
           if any(p and p != b'data/h38k-intake/queue.json' for p in paths):
               raise SystemExit('REFUSE_OUTSIDE_STATE')
           PY
-          if git diff --cached --quiet; then
-            echo 'No state progress'
-            exit 0
-          fi
-          git diff --cached --check
-          git commit -m "h38k: bounded source intake ${GITHUB_RUN_ID}"
-          git push origin HEAD:refs/heads/h38k-intake-state
+            if git diff --cached --quiet; then
+              echo "H38K queue already current"
+              exit 0
+            fi
+            git diff --cached --check
+            git commit -m "h38k: bounded source intake ${GITHUB_RUN_ID} attempt ${attempt}"
+            if git push origin HEAD:refs/heads/h38k-intake-state; then
+              echo "H38K persisted on attempt $attempt"
+              exit 0
+            fi
+            echo "::warning::H38K push conflict or failure, attempt $attempt/3"
+            sleep "$((attempt * 2))"
+          done
+          echo "::error::H38K_PERSIST_RETRY_EXHAUSTED"
+          exit 1
       - uses: actions/upload-artifact@v4
         with:
           name: h38k-intake-receipt
