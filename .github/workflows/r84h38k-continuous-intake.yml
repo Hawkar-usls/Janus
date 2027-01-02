@@ -99,7 +99,7 @@ jobs:
             git add -- data/h38k-intake/queue.json
             python - <<'PY'
           import subprocess
-          paths=subprocess.check_output(['git','diff','--cached','--name-only','-z']).split(b'\\0')
+          paths=subprocess.check_output(['git','diff','--cached','--name-only','-z']).split(bytes([0]))
           if any(p and p != b'data/h38k-intake/queue.json' for p in paths):
               raise SystemExit('REFUSE_OUTSIDE_STATE')
           PY
