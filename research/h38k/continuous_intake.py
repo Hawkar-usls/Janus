@@ -69,13 +69,19 @@ def scan(root,statepath,commit,budget=BUDGET):
     if m["generation"]==old["last_generation"]:ck(m["receipt_sha256"]==old["last_manifest"],"GENERATION_CONFLICT")
     eligible=[x for x in s["active"] if s["records"][x]["origin"].get("kind")==PRIMARY]
     # deterministic content addressing; exact duplicate documents never restudied.
+    # Non-BEETLE provenance is not eligible for this bridge. Keep it quarantined;
+    # never relabel it as verified or silently admit it to training.
+    eligible=[h for h in eligible if s["records"][h]["origin"].get("beetle_repository")=="Hawkar-usls/janus-lapis"
+              and COMMIT.fullmatch(s["records"][h]["origin"].get("beetle_commit",""))
+              and HEX.fullmatch(s["records"][h]["origin"].get("provider_sha256",""))
+              and ID.fullmatch(s["records"][h]["origin"].get("primary_id",""))]
     unseen=sorted(set(eligible)-set(old["records"]))
     selected=unseen[:min(budget,CAP-len(old["records"]))]
     new={}
     for h in selected:new[h]=verify_doc(root,h,s["records"][h],m,commit)
     rows={**old["records"],**new};state={"schema":SCHEMA,"records":rows,"sources_seen":len(eligible),"last_generation":m["generation"],"last_manifest":m["receipt_sha256"]}
     if seal(state)!=seal(old):write(statepath,state)
-    return seal({"schema":"janus.h38k.scan.v1","source_commit":commit,"cortex_generation":m["generation"],"manifest_sha256":m["receipt_sha256"],"active_docs":len(s["active"]),"active_source_bytes":m["verified_unique_source_bytes"],"primary_docs":len(eligible),"already_seen":len(set(eligible)&set(old["records"])),"new_verified_operational_packets":len(new),"total_packets":len(rows),"remaining_unseen":len(unseen)-len(new),"capacity_hold":len(rows)>=CAP,"new_source_sha256":sorted(new),"scientific_claims_admitted":0,"neural_training_admitted":0,"production":False})
+    return seal({"schema":"janus.h38k.scan.v1","source_commit":commit,"cortex_generation":m["generation"],"manifest_sha256":m["receipt_sha256"],"active_docs":len(s["active"]),"active_source_bytes":m["verified_unique_source_bytes"],"primary_docs":len(eligible),"origin_quarantined":sum(1 for h in s["active"] if s["records"][h]["origin"].get("kind")==PRIMARY)-len(eligible),"already_seen":len(set(eligible)&set(old["records"])),"new_verified_operational_packets":len(new),"total_packets":len(rows),"remaining_unseen":len(unseen)-len(new),"capacity_hold":len(rows)>=CAP,"new_source_sha256":sorted(new),"scientific_claims_admitted":0,"neural_training_admitted":0,"production":False})
 class Tests(unittest.TestCase):
     def fixture(self,root):
         h=digest(b"Title\n\nPublic metadata description with sufficient content.\n");raw=b"Title\n\nPublic metadata description with sufficient content.\n";p=root/"objects"/h[:2]/(h[2:]+".txt");p.parent.mkdir(parents=True);p.write_bytes(raw)
